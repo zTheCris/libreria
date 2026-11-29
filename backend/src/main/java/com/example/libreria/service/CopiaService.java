@@ -67,7 +67,6 @@ public class CopiaService {
     public List<CopiaDTO> getByNumeroCopieEsaurite() {
         // Posso direttamente usare il getAllByNumeroCopie cosi da non riutilizzare il codice.
         return getAllByNumeroCopie(0);
-
     }
 
     /**

@@ -34,6 +34,21 @@ public class Autore {
     @JoinColumn(name = "fk_nazionalita")
     private Nazionalita nazionalita;
 
+    public Autore(Integer idAutore, String nome, String cognome, LocalDate data, Set<Libro> libri, Nazionalita nazionalita) {
+        this.idAutore = idAutore;
+        this.nome = nome;
+        this.cognome = cognome;
+        this.data = data;
+        this.libri = libri;
+        this.nazionalita = nazionalita;
+    }
+    public Autore(String nome, String cognome, LocalDate data, Nazionalita nazionalita) {
+        this.nome = nome;
+        this.cognome = cognome;
+        this.data = data;
+        this.nazionalita = nazionalita;
+    }
+
     public Autore() {
     }
 
@@ -61,12 +76,7 @@ public class Autore {
         this.nazionalita = nazionalita;
     }
 
-    public Autore(String nome, String cognome, LocalDate data, Nazionalita nazionalita) {
-        this.nome = nome;
-        this.cognome = cognome;
-        this.data = data;
-        this.nazionalita = nazionalita;
-    }
+
 
     public Integer getIdAutore() {
         return idAutore;
