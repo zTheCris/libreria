@@ -17,6 +17,8 @@ throw new Error('Method not implemented.');
   */
   elementoSelected = signal< string| null>(null);
   selezionaElemento(component:string){
+    console.log(this.elementoSelected);
+
     // Lo cambio solo se è diverso
     if(this.elementoSelected()!=component){
       this.elementoSelected.set(component);

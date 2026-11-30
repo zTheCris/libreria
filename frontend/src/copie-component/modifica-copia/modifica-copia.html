@@ -1,0 +1,25 @@
+<section>
+  <form [formGroup]="formCopia" (submit)="modificaCopia()">
+    <h1>Modifica copia</h1>
+    <label for="libro">Libro</label>
+    <select formControlName="libro" [compareWith]="confrontaLibri" (change)="aggiungiLibro()">>
+       <option [ngValue]="null" disabled>Seleziona un libro</option>
+    @for (libro of libriFiltrata(); track libro.isbn) {
+      <!-- Per ogni autore, inserisco l'opzione ALL'INTERNO DELLA SELECT -->
+      <option [ngValue]="libro">{{ libro.titolo }}</option>
+    }
+    </select>
+    <label for="casa">Casa Editrice</label>
+    <select formControlName="casaEditrice" [compareWith]="confrontaCase" (change)="aggiungiCasa()">
+      <option [ngValue]="null" disabled>Seleziona una casa</option>
+    @for (casa of caseFiltrate(); track casa.id_casaeditrice) {
+      <!-- Per ogni autore, inserisco l'opzione ALL'INTERNO DELLA SELECT -->
+      <option [ngValue]="casa">{{ casa.nome }}</option>
+    }
+    </select>
+    <label for="numeroCopie">Numero copie</label>
+    <input type="number" formControlName="numeroCopie">
+
+    <button type="submit">Invia</button>
+  </form>
+</section>

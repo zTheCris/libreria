@@ -126,7 +126,7 @@ public class CopiaService {
 
         CasaEditrice casaEditrice = casaEditriceRepository.findByNomeIgnoreCase(copiaRequest.getCasaEditrice())
                 .orElseGet(
-                        () -> addCasaEditrice(copiaRequest.getCasaEditrice())
+                        () -> casaEditriceRepository.save(new CasaEditrice(copiaRequest.getCasaEditrice()))
                 );
         // Ora creo la copia
         Copia copia = new Copia(copiaRequest.getNumeroCopie(), libro, casaEditrice);
@@ -151,7 +151,7 @@ public class CopiaService {
         // Controllo se la nuova casa editrice esiste. Se non esiste, la creo.
         CasaEditrice casaEditrice = casaEditriceRepository.findByNomeIgnoreCase(copiaRequest.getCasaEditrice())
                 .orElseGet(
-                        () -> addCasaEditrice(copiaRequest.getCasaEditrice())
+                        () -> casaEditriceRepository.save(new CasaEditrice(copiaRequest.getCasaEditrice()))
                 );
         // Ora modifico la copia
         copia.setNumeroCopie(copiaRequest.getNumeroCopie());
@@ -167,12 +167,8 @@ public class CopiaService {
      */
     @Transactional
     public void deleteCopia(Integer idCopia) {
-        copiaRepository.deleteById(idCopia);
-    }
-
-    //Metodi privati
-    private CasaEditrice addCasaEditrice(String casaEditrice) {
-        return casaEditriceRepository.save(new CasaEditrice(casaEditrice));
+        Copia copia = copiaRepository.findById(idCopia).orElseThrow(() -> new CopiaNotFoundException("Copia non trovata."));
+        copiaRepository.delete(copia);
     }
 
     public Long getNumCopie() {
@@ -183,6 +179,12 @@ public class CopiaService {
         // Devo ricavarmi i libri che contengono quel titolo
         List<Libro> libriConTitolo = libroRepository.findByTitoloContainingIgnoreCase(titolo);
         return copiaRepository.findAllByLibroIn(libriConTitolo).stream().map(mapper::convertCopiaToCopieDTO).toList();
+    }
+
+    public CopiaDTO getById(Integer id) {
+        Copia copia = copiaRepository.findById(id)
+                .orElseThrow(() -> new CopiaNotFoundException("Copia non trovata."));
+        return mapper.convertCopiaToCopieDTO(copia);
     }
 }
 
