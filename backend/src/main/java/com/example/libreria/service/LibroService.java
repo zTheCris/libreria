@@ -24,9 +24,6 @@ import java.util.stream.Collectors;
 
 @Service
 public class LibroService {
-
-
-
     private final LibroRepository libroRepository;
     private final GenereRepository genereRepository;
     private final AutoreRepository autoreRepository;

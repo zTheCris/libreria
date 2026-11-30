@@ -7,6 +7,7 @@ import { FormGroup, FormControl, ReactiveFormsModule } from '@angular/forms';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { timer } from 'rxjs';
+import { StringResponse } from '../string-response';
 @Component({
   selector: 'app-login-component',
   imports: [ReactiveFormsModule],
@@ -49,9 +50,9 @@ export class LoginComponent implements OnInit{
     this.loginService.ping()
     .pipe(takeUntilDestroyed(this.destroyRef))
     .subscribe({
-      next: (res) => {
+      next: (res: StringResponse) => {
           // Se va tutto bene, non mando niente (oppure loggo)
-          console.log("Risposta dal server: "+ res);
+          console.log("Risposta dal server: "+ res.result);
       },
       error: (err:HttpErrorResponse) => {
         if(err.status===0)

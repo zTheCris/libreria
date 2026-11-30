@@ -61,7 +61,26 @@
       }
     </li>
     <li class="copie">
-      <a [routerLink]="['/copie']" [routerLinkActive]="['active']">Copie</a>
+      <a
+      [routerLink]="['/copie']"
+      [routerLinkActive]="['active']"
+      (click)="selezionaElemento('copie')">
+      Copie
+      </a>
+      @if (elementoSelected() === 'copie') {
+        <!-- Sottomenu -->
+        <ul class="sottomenu">
+          <li class="visualizza_catalogo">
+            <a [routerLink]="['/copie/mostracopie']">Mostra copie</a>
+          </li>
+          <li class="aggiungi_copia">
+            <a [routerLink]="['/copie/addCopia']" [routerLinkActive]="['active']">Aggiungi copia</a>
+          </li>
+          <li class="modifica_copia">
+            <a [routerLink]="['/copie/modificacopia']" [routerLinkActive]="['active']">Modifica copia</a>
+          </li>
+        </ul>
+      }
     </li>
     <li class="generi">
       <a [routerLink]="['/generi']" [routerLinkActive]="['active']">Generi</a>

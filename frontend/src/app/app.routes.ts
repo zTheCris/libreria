@@ -1,3 +1,4 @@
+import { ModificaCopia } from '../copie-component/modifica-copia/modifica-copia';
 import { DettagliLibro } from './../libri-component/dettagli-libro/dettagli-libro';
 import { MostraAutori } from './../autori-component/mostra-autori/mostra-autori';
 import { MostraCatalogo } from '../libri-component/mostra-catalogo/mostra-catalogo';
@@ -16,6 +17,7 @@ import { ModificaLibro } from '../libri-component/modifica-libro/modifica-libro'
 import { AddAutore } from '../autori-component/add-autore/add-autore';
 import { ModificaAutore } from '../autori-component/modifica-autore/modifica-autore';
 import { MostraCopie } from '../copie-component/mostra-copie/mostra-copie';
+import { AggiungiCopia } from '../copie-component/aggiungi-copia/aggiungi-copia';
 
 export const routes: Routes = [
   {
@@ -84,6 +86,10 @@ export const routes: Routes = [
       {
         path: 'modificaautore',
         component: ModificaAutore
+      },
+      {
+        path: 'modificaautore/:id',
+        component: ModificaAutore
       }
     ]
   },
@@ -107,6 +113,18 @@ export const routes: Routes = [
       {
         path: 'mostracopie',
         component: MostraCopie
+      },
+      {
+        path:'addCopia',
+        component:AggiungiCopia
+      },
+      {
+        path:'modificacopia',
+        component: ModificaCopia
+      },
+      {
+        path:'modificacopia/:id',
+        component: ModificaCopia
       }
     ]
   },

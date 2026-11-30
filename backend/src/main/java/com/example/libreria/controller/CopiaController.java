@@ -20,9 +20,14 @@ public class CopiaController {
         this.copiaService = copiaService;
     }
 
-    @GetMapping()
+    @GetMapping
     public ResponseEntity<List<CopiaDTO>> getAll(){
         return ResponseEntity.ok(copiaService.getAll());
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<CopiaDTO> getById(@PathVariable Integer id){
+        return ResponseEntity.ok(copiaService.getById(id));
     }
 
     @GetMapping("/num")
@@ -74,8 +79,8 @@ public class CopiaController {
 
     // DELETE
     @DeleteMapping("/{id}")
-    public ResponseEntity<StringDTO> deleteCopia(@PathVariable Integer isbn){
-        copiaService.deleteCopia(isbn);
+    public ResponseEntity<StringDTO> deleteCopia(@PathVariable Integer id){
+        copiaService.deleteCopia(id);
         return ResponseEntity.ok(new StringDTO("Copia eliminata correttamente."));
     }
 
