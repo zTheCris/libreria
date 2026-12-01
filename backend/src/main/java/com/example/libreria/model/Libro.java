@@ -11,7 +11,7 @@ import java.util.Set;
 public class Libro {
     @Id
     @Column(name = "isbn")
-    private Integer isbn;
+    private Long isbn;
     @Column(name = "titolo")
     private String titolo;
     @Column(name="anno")
@@ -48,7 +48,7 @@ public class Libro {
     public Libro() {
     }
 
-    public Libro(Integer isbn, String titolo, LocalDate anno, Integer prezzo, Genere genere) {
+    public Libro(Long isbn, String titolo, LocalDate anno, Integer prezzo, Genere genere) {
         this.isbn = isbn;
         this.titolo = titolo;
         this.anno = anno;
@@ -59,11 +59,11 @@ public class Libro {
         // E li setterà con il setter del Set<Autore>)
     }
 
-    public Integer getIsbn() {
+    public Long getIsbn() {
         return isbn;
     }
 
-    public void setIsbn(Integer isbn) {
+    public void setIsbn(Long isbn) {
         this.isbn = isbn;
     }
 

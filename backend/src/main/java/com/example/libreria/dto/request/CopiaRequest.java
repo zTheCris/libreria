@@ -8,7 +8,7 @@ import jakarta.validation.constraints.PositiveOrZero;
 public class CopiaRequest {
     @NotNull(message ="L'ISBN non può essere vuoto")
     @Positive(message = "L'ISBN non può essere minore di 0.")
-    private Integer isbn;
+    private Long isbn;
 
     @NotNull(message ="Il numero delle copie non può essere vuoto.")
     @PositiveOrZero(message = "Il numero delle copie non può essere minore di 0.")
@@ -17,7 +17,7 @@ public class CopiaRequest {
     @NotBlank(message =  "La casa editrice non può essere vuota.")
     private String casaEditrice;
 
-    public CopiaRequest(Integer isbn, String casaEditrice, Integer numeroCopie) {
+    public CopiaRequest(Long isbn, String casaEditrice, Integer numeroCopie) {
         this.isbn = isbn;
         this.casaEditrice = casaEditrice;
         this.numeroCopie = numeroCopie;
@@ -26,11 +26,11 @@ public class CopiaRequest {
     public CopiaRequest() {
     }
 
-    public Integer getIsbn() {
+    public Long getIsbn() {
         return isbn;
     }
 
-    public void setIsbn(Integer isbn) {
+    public void setIsbn(Long isbn) {
         this.isbn = isbn;
     }
 

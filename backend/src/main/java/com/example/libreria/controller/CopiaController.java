@@ -46,7 +46,7 @@ public class CopiaController {
     }
 
     @GetMapping("/getbyisbn/{isbn}")
-    public ResponseEntity<List<CopiaDTO>> getByLibro(@PathVariable Integer isbn){
+    public ResponseEntity<List<CopiaDTO>> getByLibro(@PathVariable Long isbn){
         return ResponseEntity.ok(copiaService.getByIsbn(isbn));
     }
     @GetMapping("/getbytitololibro/{titolo}")

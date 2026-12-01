@@ -12,7 +12,7 @@ import java.util.Set;
 public class LibroRequest {
     @NotNull(message = "L'ISBN non è stato inserito. Riprovare")
     @Positive(message = "L'ISBN non può essere minore di 0.")
-    private Integer isbn;
+    private Long isbn;
     
     @NotNull(message = "Il prezzo non è stato inserito.")
     @Positive(message = "Il prezzo non può essere minore di 0.")
@@ -31,7 +31,7 @@ public class LibroRequest {
     @NotNull(message = "Gli ID degli autori non sono stati inseriti. ")
     private Set<Integer> autoriIDs = new HashSet<>();
 
-    public LibroRequest(Integer isbn, Integer prezzo, String titolo, String genere, LocalDate data, Set<Integer> autoriIDs) {
+    public LibroRequest(Long isbn, Integer prezzo, String titolo, String genere, LocalDate data, Set<Integer> autoriIDs) {
         this.isbn = isbn;
         this.prezzo = prezzo;
         this.titolo = titolo;
@@ -43,11 +43,11 @@ public class LibroRequest {
     public LibroRequest() {
     }
 
-    public Integer getIsbn() {
+    public Long getIsbn() {
         return isbn;
     }
 
-    public void setIsbn(Integer isbn) {
+    public void setIsbn(Long isbn) {
         this.isbn = isbn;
     }
 

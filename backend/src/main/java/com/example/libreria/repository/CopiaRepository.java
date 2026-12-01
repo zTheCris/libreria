@@ -20,7 +20,7 @@ public interface CopiaRepository extends JpaRepository<Copia, Integer> {
     @Query(value = """
                 DELETE FROM Copie WHERE Copie.fk_isbn = :isbn
             """, nativeQuery = true)
-    void deleteLibroFromCopie(@Param("isbn") Integer isbn);
+    void deleteLibroFromCopie(@Param("isbn") Long isbn);
 
     List<Copia> findAllByLibro(Libro libro);
     

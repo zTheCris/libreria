@@ -55,7 +55,7 @@ public class LibroServiceTest {
         Genere genereMock = new Genere("Romanzo");
         autoreMock.setIdAutore(1);
         libroMock = new Libro(
-                9384824,
+                9384824L,
                 "I promessi sposi",
                 LocalDate.of(1795, 3, 7),
                 20,
@@ -82,23 +82,24 @@ public class LibroServiceTest {
     @Test
     void testGetByIsbn(){
         // Arrange
-        when(libroRepository.findById(9384824))
+        when(libroRepository.findById(9384824L))
                 .thenReturn(Optional.of(libroMock));
         when(mapper.convertLibroToLibroDTO(libroMock))
                 .thenReturn(libroMockDTO);
         // Act
-        LibroDTO risultato = libroService.getByIsbn(9384824);
+        LibroDTO risultato = libroService.getByIsbn(9384824L);
         // Assert, assicuriamoci sia lo stesso
         assertEquals(libroMockDTO,risultato);
+
     }
     // Adesso proviamo a testare quando il Libro non viene trovato
     @Test
     void testGetByIsbnNonTrovato(){
         // Arrange: provo a caricare un libro che non esiste
-        when(libroRepository.findById(0))
+        when(libroRepository.findById(0L))
                 .thenReturn(Optional.empty());
         assertThrows(LibroNotFoundException.class, () ->{
-            libroService.getByIsbn(0);
+            libroService.getByIsbn(0L);
         });
     }
     @Test

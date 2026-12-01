@@ -103,7 +103,7 @@ public class CopiaService {
      * @param isbn l'ISBN del libro
      * @return la lista delle copie del libro, convertite in DTO.
      */
-    public List<CopiaDTO> getByIsbn(Integer isbn) {
+    public List<CopiaDTO> getByIsbn(Long isbn) {
         // Ricavo il libro, se non ho trovato il libro mando un eccezione.
         Libro libro = libroRepository.findById(isbn).orElseThrow(() -> new LibroNotFoundException("Libro non trovato."));
         return copiaRepository.findAllByLibro(libro).stream().map(mapper::convertCopiaToCopieDTO).toList();

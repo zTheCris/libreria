@@ -65,7 +65,7 @@ public class LibroService {
      * @return l'oggetto Libro trovato nel Database.
      * @throws LibroNotFoundException se l'ISBN non esiste nel Database.
      */
-    public LibroDTO getByIsbn(Integer isbn) {
+    public LibroDTO getByIsbn(Long isbn) {
         return mapper.convertLibroToLibroDTO(libroRepository.findById(isbn)
                 .orElseThrow(() -> new LibroNotFoundException("Libro non trovato.")));
     }
@@ -272,7 +272,7 @@ public class LibroService {
      */
     // Poichè è un operazione che comprende piu' entità, è meglio usare la transazione.
     @Transactional
-    public void deleteLibro(Integer isbn) {
+    public void deleteLibro(Long isbn) {
         /*
         Dato che il libro spunta piu' volte all'interno di altre tabelle,
         cancello direttamente i record da quelle tabelle per mantenere il database consistente.

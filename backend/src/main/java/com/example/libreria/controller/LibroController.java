@@ -33,7 +33,7 @@ public class LibroController {
     // libro by isbn
     @GetMapping("/{isbn}")
     // Grazie al ?, posso evitare di specificare il tipo di body che vuole la ResponseEntity.
-    public ResponseEntity<?> getByIsbn(@PathVariable Integer isbn){
+    public ResponseEntity<?> getByIsbn(@PathVariable Long isbn){
         try{
             // Nel body di risposta, torno il risultato del service.
             return ResponseEntity.ok(libroService.getByIsbn(isbn));
@@ -121,7 +121,7 @@ public class LibroController {
     // DELETE
     // delete By Isbn
     @DeleteMapping("/{isbn}")
-    public ResponseEntity<StringDTO> deleteLibro(@PathVariable Integer isbn){
+    public ResponseEntity<StringDTO> deleteLibro(@PathVariable Long isbn){
         libroService.deleteLibro(isbn);
         return ResponseEntity.ok(new StringDTO("Libro cancellato."));
     }

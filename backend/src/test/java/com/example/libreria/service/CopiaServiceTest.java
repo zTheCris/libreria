@@ -55,7 +55,7 @@ class CopiaServiceTest {
     void setUp() {
 
         libro = new Libro();
-        libro.setIsbn(123);
+        libro.setIsbn(123L);
 
         casa = new CasaEditrice(1, "Mondadori");
 
@@ -159,8 +159,7 @@ class CopiaServiceTest {
 
     @Test
     void getByIsbnTest() {
-
-        when(libroRepository.findById(123))
+        when(libroRepository.findById(123L))
                 .thenReturn(Optional.of(libro));
 
         when(copiaRepository.findAllByLibro(libro))
@@ -169,7 +168,7 @@ class CopiaServiceTest {
         when(mapper.convertCopiaToCopieDTO(copia))
                 .thenReturn(copiaDTO);
 
-        List<CopiaDTO> risultato = copiaService.getByIsbn(123);
+        List<CopiaDTO> risultato = copiaService.getByIsbn(123L);
 
         assertEquals(1, risultato.size());
     }
@@ -177,12 +176,12 @@ class CopiaServiceTest {
     @Test
     void getByIsbnNotFoundTest() {
 
-        when(libroRepository.findById(999))
+        when(libroRepository.findById(999L))
                 .thenReturn(Optional.empty());
 
         assertThrows(
                 LibroNotFoundException.class,
-                () -> copiaService.getByIsbn(999)
+                () -> copiaService.getByIsbn(999L)
         );
     }
 
@@ -191,11 +190,11 @@ class CopiaServiceTest {
 
         CopiaRequest request = mock(CopiaRequest.class);
 
-        when(request.getIsbn()).thenReturn(123);
+        when(request.getIsbn()).thenReturn(123L);
         when(request.getNumeroCopie()).thenReturn(5);
         when(request.getCasaEditrice()).thenReturn("Mondadori");
 
-        when(libroRepository.findById(123))
+        when(libroRepository.findById(123L))
                 .thenReturn(Optional.of(libro));
 
         when(casaEditriceRepository.findByNomeIgnoreCase("Mondadori"))
@@ -219,9 +218,9 @@ class CopiaServiceTest {
 
         CopiaRequest request = mock(CopiaRequest.class);
 
-        when(request.getIsbn()).thenReturn(999);
+        when(request.getIsbn()).thenReturn(999L);
 
-        when(libroRepository.findById(999))
+        when(libroRepository.findById(999L))
                 .thenReturn(Optional.empty());
 
         assertThrows(
@@ -237,14 +236,14 @@ class CopiaServiceTest {
 
         CopiaRequest request = mock(CopiaRequest.class);
 
-        when(request.getIsbn()).thenReturn(123);
+        when(request.getIsbn()).thenReturn(123L);
         when(request.getNumeroCopie()).thenReturn(10);
         when(request.getCasaEditrice()).thenReturn("Mondadori");
 
         when(copiaRepository.findById(1))
                 .thenReturn(Optional.of(copia));
 
-        when(libroRepository.findById(123))
+        when(libroRepository.findById(123L))
                 .thenReturn(Optional.of(libro));
 
         when(casaEditriceRepository.findByNomeIgnoreCase("Mondadori"))

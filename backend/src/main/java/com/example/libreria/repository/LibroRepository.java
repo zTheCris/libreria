@@ -13,7 +13,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 
-public interface LibroRepository extends JpaRepository<Libro, Integer> {
+public interface LibroRepository extends JpaRepository<Libro, Long> {
     // Titolo è questa variabile
     List<Libro> findByTitoloContainingIgnoreCase(String titolo);
 
@@ -24,7 +24,7 @@ public interface LibroRepository extends JpaRepository<Libro, Integer> {
     @Query(value = """
                 DELETE FROM Libri_Autori WHERE Libri_Autori.fk_isbn = :isbn
             """, nativeQuery = true)
-    void deleteLibroFromLibriAutori(@Param ("isbn") Integer isbn);
+    void deleteLibroFromLibriAutori(@Param ("isbn") Long isbn);
 
     List<Libro> findDistinctByAutoriIn(Set<Autore> autori);
 

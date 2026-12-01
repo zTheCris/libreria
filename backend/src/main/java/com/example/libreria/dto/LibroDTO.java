@@ -5,7 +5,7 @@ import java.util.HashSet;
 import java.util.Set;
 
 public class LibroDTO {
-    private Integer isbn;
+    private Long isbn;
 
     private String titolo;
 
@@ -37,7 +37,7 @@ public class LibroDTO {
     public LibroDTO() {
     }
 
-    public LibroDTO(Integer isbn, String titolo, LocalDate anno, GenereDTO genere, Integer prezzo, Set<AutoreDTO> autori) {
+    public LibroDTO(Long isbn, String titolo, LocalDate anno, GenereDTO genere, Integer prezzo, Set<AutoreDTO> autori) {
         this.isbn = isbn;
         this.titolo = titolo;
         this.anno = anno;
@@ -46,11 +46,11 @@ public class LibroDTO {
         this.autori = autori;
     }
 
-    public Integer getIsbn() {
+    public Long getIsbn() {
         return isbn;
     }
 
-    public void setIsbn(Integer isbn) {
+    public void setIsbn(Long isbn) {
         this.isbn = isbn;
     }
 
