@@ -27,17 +27,7 @@
         <option [ngValue]="autore">{{ autore.nome }} {{ autore.cognome }}</option>
       }
     </select>
-
-       <p class="autoreDomanda">L'autore non è nel database?</p>
-    <!-- Bottone per l'eventuale aggiunta autore se non presente. -->
-    <div class="aggiungi-autore">
-      <button type="button" [routerLink]="['/autori/addAutore']">
-        <img src="https://www.svgrepo.com/download/246563/add-user-add.svg" alt="Aggiungi autore" />
-        Aggiungi autore
-      </button>
-    </div>
-
-    @if (autoriSelezionati.length > 0) {
+     @if (autoriSelezionati.length > 0) {
       <div class="autori-selezionati">
         <!-- Mostro gli autori selezionati  -->
         @for (autore of autoriSelezionati; track $index) {
@@ -46,6 +36,41 @@
           <button type="button" class="rimuovi" (click)="rimuoviAutore(autore)">X</button>
         }
       </div>
+    }
+
+    <p class="autoreDomanda">L'autore non è nel database?</p>
+    <!-- Bottone per l'eventuale aggiunta autore se non presente. -->
+    <div class="aggiungi-autore">
+      <button type="button" [routerLink]="['/autori/addAutore']">
+        <img src="https://www.svgrepo.com/download/246563/add-user-add.svg" alt="Aggiungi autore" />
+        Aggiungi autore
+      </button>
+    </div>
+    <!-- Checkbox per la copia -->
+    <div class="copia-container">
+      <label for="inserisciCopia" class="copia-label">
+        <span>Vuoi inserire una copia del libro?</span>
+        <input
+          id="inserisciCopia"
+          type="checkbox"
+          class="copia-checkbox"
+          [checked]="mostraInserimentoCopia"
+          (change)="selezionaCopia()"
+        />
+      </label>
+    </div>
+
+    @if (mostraInserimentoCopia) {
+      <label for="prezzo">Numero copie</label>
+      <input type="number" formControlName="numcopie" required />
+      <label for="casa">Casa Editrice</label>
+      <select formControlName="casaEditrice">
+        <option [ngValue]="null" disabled>Seleziona una casa</option>
+        @for (casa of caseService.listaCase(); track casa.id_casaeditrice) {
+          <!-- Per ogni autore, inserisco l'opzione ALL'INTERNO DELLA SELECT -->
+          <option [ngValue]="casa">{{ casa.nome }}</option>
+        }
+      </select>
     }
 
     <button type="submit">Invio</button>

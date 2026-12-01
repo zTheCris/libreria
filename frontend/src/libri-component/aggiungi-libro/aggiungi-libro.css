@@ -16,6 +16,32 @@
   align-items: end;
 }
 
+.copia-container {
+  display: flex;
+  justify-content: space-between;
+  padding: 14px 16px;
+  margin-top: 8px;
+  border-radius: 8px;
+}
+
+.copia-container label {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.copia-checkbox {
+  /* appearance: auto; */
+  /* -webkit-appearance: checkbox; */
+  width: 18px !important;
+  height: 18px;
+  margin: 0;
+  flex-shrink: 0;
+  cursor: pointer;
+  accent-color: #3978d4;
+}
+
 section {
   width: 100%;
   max-width: 420px;

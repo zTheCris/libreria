@@ -1,3 +1,6 @@
+import { CopieService } from './../../copie-service';
+import { CaseEditriciService } from './../../case-editrici-service';
+import { CasaEditrice } from './../../casa-editrice';
 import { Component, inject, signal } from '@angular/core';
 import { LibriService } from '../../libri-service';
 import { Libro } from '../../libro';
@@ -8,6 +11,8 @@ import Swal from 'sweetalert2';
 import { Autore } from '../../autore';
 import { LibroRequest } from '../../libro-request';
 import { RouterLink } from '@angular/router';
+import { CopiaRequest } from '../../copia-request';
+import { Copia } from '../../copia';
 @Component({
   selector: 'app-aggiungi-libro',
   imports: [ReactiveFormsModule, RouterLink],
@@ -24,19 +29,28 @@ export class AggiungiLibro {
     genere: new FormControl(''),
     prezzo: new FormControl(0),
     // Nel form, permetto solo di salvare un autore alla volta.
-    autore: new FormControl<Autore | null>(null)
+    autore: new FormControl<Autore | null>(null),
+    numcopie: new FormControl<number | null>(null),
+    casaEditrice: new FormControl<CasaEditrice | null>(null)
   })
   // Dato che ci possono essere piu' autori, tengo traccia degli autori selezionati.
   autoriSelezionati: Autore[] = [];
   autoriIDs: number[] = [];
 
+  mostraInserimentoCopia: boolean = false;
   libriService = inject(LibriService);
   autoriService = inject(AutoriService);
+  caseService = inject(CaseEditriciService);
+  copiaService = inject(CopieService);
   // Mi serve per filtrare la select quando ho inserito gli autori.
   autoriFiltrata = signal<Autore[]>([]);
   /**
    * Aggiunge un autore all'array di Autori.
    */
+  selezionaCopia() {
+    this.mostraInserimentoCopia = !this.mostraInserimentoCopia
+  }
+
   aggiungiAutore() {
 
     const autore = this.libroForm.value?.autore;
@@ -94,10 +108,28 @@ export class AggiungiLibro {
       prezzo: this.libroForm.value?.prezzo ?? 0,
       autoriIDs: this.autoriIDs ?? []
     }
+
     console.log(libro);
     this.libriService.addLibro(libro).subscribe({
       next: (res: Libro) => {
         Swal.fire({title:"Libro aggiunto correttamente.",icon:'success'})
+        if(this.mostraInserimentoCopia){
+          const numcopia = this.libroForm.value?.numcopie ?? -1;
+          const casa = this.libroForm.value?.casaEditrice?.nome ?? ''
+          const copia: CopiaRequest = {
+            isbn: res.isbn,
+            numeroCopie: numcopia,
+            casaEditrice: casa
+          }
+          this.copiaService.addCopia(copia).pipe().subscribe({
+            next: (res: Copia) => {
+              Swal.fire({title:"Copia del libro aggiunta correttamente.",icon:'success'})
+            },
+            error: (err:HttpErrorResponse) =>{
+              Swal.fire({title:err.error?.messaggio,icon:'error'});
+            }
+          })
+        }
         // Resetto gli autoriIDs.
         this.autoriIDs = [];
       },
@@ -106,6 +138,7 @@ export class AggiungiLibro {
         Swal.fire({title:err.error?.messaggio,icon:'error'});
       }
     })
+
   }
   constructor(){
     this.autoriService.getAutori().subscribe((res)=> {
@@ -114,6 +147,10 @@ export class AggiungiLibro {
       this.autoriFiltrata.set(res);
       // this.autoriService.listaAutori()?.forEach(autore => console.log(autore));
     });
+
+    this.caseService.getAll().subscribe((res) => {
+      this.caseService.listaCase.set(res);
+    })
   }
 
 }
