@@ -1,0 +1,17 @@
+a {
+  text-decoration: none;
+}
+
+.card {
+  height: 150px;
+  padding: 5px !important;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+/* Se devo specificare dei colori custom, li devo mettere nel CSS. */
+.card-title {
+  color: #334155;
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, .12);
+}

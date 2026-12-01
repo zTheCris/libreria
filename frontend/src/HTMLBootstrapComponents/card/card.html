@@ -1,0 +1,31 @@
+<a [routerLink]="redirect()">
+  <div
+    class="card
+    position-relative
+    d-flex
+    flex-column
+    align-items-center
+    text-center
+    w-100
+    p-3
+    bg-white
+    border
+    border-light-subtle
+    rounded-4
+    shadow-sm
+    justify-content-center
+    "
+  >
+    <h5 class="card-title
+    w-100
+    text-center
+    p-2
+    ">{{ titolo() }}</h5>
+    <img class="object-fit-contain" width="35" height="35" src="{{immagine()}}" alt="" />
+    <p class="card-text
+    small
+    mt-auto
+    mb-auto
+    ">{{ descrizione() }}</p>
+  </div>
+</a>
