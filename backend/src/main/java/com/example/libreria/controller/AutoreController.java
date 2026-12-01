@@ -49,7 +49,10 @@ public class AutoreController {
     public ResponseEntity<AutoreDTO> getById(@PathVariable Integer id){
         return ResponseEntity.ok(autoreService.getById(id));
     }
-
+    @GetMapping("/getnumlibriofautore/{id}")
+    public ResponseEntity<Integer> getNumLibriOfAutore(@PathVariable Integer id){
+        return ResponseEntity.ok(autoreService.getNumLibriOfAutore(id));
+    }
 
     // POST
     @PostMapping

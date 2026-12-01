@@ -30,6 +30,7 @@ export class LoginComponent implements OnInit{
       next: (res: JwtToken) =>{
         // Lo setto nel service
         this.loginService.salvaToken(res);
+
         timer(1500).subscribe(()=>{
           this.router.navigate(['/']);
         })

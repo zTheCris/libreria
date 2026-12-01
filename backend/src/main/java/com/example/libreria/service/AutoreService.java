@@ -5,14 +5,18 @@ import com.example.libreria.dto.AutoreDTO;
 import com.example.libreria.dto.request.AutoreRequest;
 import com.example.libreria.exception.AutoreNotFoundException;
 import com.example.libreria.model.Autore;
+import com.example.libreria.model.Libro;
 import com.example.libreria.model.Nazionalita;
 import com.example.libreria.repository.AutoreRepository;
+import com.example.libreria.repository.LibroRepository;
 import com.example.libreria.repository.NazionalitaRepository;
 import com.example.libreria.utility.Mapper;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 /**
  * Gestisce le operazioni relative agli autori, consentendo il recupero,
@@ -25,6 +29,7 @@ public class AutoreService {
     private final AutoreRepository autoreRepository;
     private final NazionalitaRepository nazionalitaRepository;
     private final Mapper mapper;
+    private final LibroRepository libroRepository;
 
     /**
      * Inizializza il servizio attraverso l'iniezione delle dipendenze necessarie
@@ -36,10 +41,11 @@ public class AutoreService {
      */
     public AutoreService(AutoreRepository autoreRepository,
                          NazionalitaRepository nazionalitaRepository,
-                         Mapper mapper) {
+                         Mapper mapper, LibroRepository libroRepository) {
         this.autoreRepository = autoreRepository;
         this.nazionalitaRepository = nazionalitaRepository;
         this.mapper = mapper;
+        this.libroRepository = libroRepository;
     }
 
     /**
@@ -156,5 +162,13 @@ public class AutoreService {
     }
 
 
+    public Integer getNumLibriOfAutore(Integer id) {
+        Autore autore = autoreRepository.findById(id)
+                .orElseThrow(() -> new AutoreNotFoundException("Autore non trovato."));
+        Set<Autore> autori = new HashSet<>();
+        autori.add(autore);
+        List<Libro> libriConAutore = libroRepository.findDistinctByAutoriIn(autori);
+        return libriConAutore.size();
+    }
 }
 

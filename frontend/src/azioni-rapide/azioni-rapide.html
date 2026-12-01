@@ -1,61 +1,101 @@
-<!-- AZIONI FATTE DI FREQUENTE -->
+
+<!-- SEZIONE INSERIMENTO -->
 <section class="azioni-rapide">
   <h2>Azioni fatte di frequente</h2>
 
-  <div class="azioni-grid">
-    <a [routerLink]="['/libri/addLibro']">
-    <article class="card">
-      <h3>Aggiungi libro</h3>
-      <img src="https://cdn-icons-png.flaticon.com/512/7170/7170178.png" alt="Immagine bottone +">
-      <p>Aggiunge un nuovo libro al database.</p>
-    </article>
-    </a>
+  <div class="sottosezione">
+    <h3>Inserimento</h3>
 
-    <a [routerLink]="['/libri/mostracatalogo']">
-    <article class="card">
-      <h3>Visualizza catalogo</h3>
-      <img src="https://www.iconpacks.net/icons/2/free-search-icon-2907-thumb.png" alt="">
-      <p>Mostra tutti i libri presenti nella biblioteca.</p>
-    </article>
-    </a>
-    <a [routerLink]="['/copie/addCopia']">
-    <article class="card">
-      <h3>Aggiungi copia</h3>
-      <img src="https://cdn-icons-png.flaticon.com/512/7170/7170178.png" alt="Immagine bottone +">
-      <p>Aggiunge una copia di un libro già presente nel database.</p>
-    </article>
-    </a>
-    <a [routerLink]="['/generi/addGenere']">
-    <article class="card">
-      <h3>Aggiungi genere</h3>
-      <img src="https://cdn-icons-png.flaticon.com/512/7170/7170178.png" alt="Immagine bottone +">
-      <p>Registra un nuovo genere letterario.</p>
-    </article>
-    </a>
+    <div class="azioni-grid">
 
-    <article class="card">
-      <h3>Aggiungi casa editrice</h3>
-      <img src="https://cdn-icons-png.flaticon.com/512/7170/7170178.png" alt="Immagine bottone +">
-      <p>Registra una nuova casa editrice.</p>
-    </article>
+      <a [routerLink]="['/libri/addLibro']">
+        <article class="card">
+          <h3>Aggiungi libro</h3>
+          <img src="https://cdn-icons-png.flaticon.com/512/7170/7170178.png" alt="">
+          <p>Aggiunge un nuovo libro al database.</p>
+        </article>
+      </a>
 
-    <a [routerLink]="['/libri/mostracatalogo']">
-    <article class="card">
-      <h3>Cerca libro</h3>
-      <img src="https://www.iconpacks.net/icons/2/free-search-icon-2907-thumb.png" alt="">
-      <p>Permette di cercare un libro all'interno del catalogo.</p>
-    </article>
-    </a>
+      <a [routerLink]="['/copie/addCopia']">
+        <article class="card">
+          <h3>Aggiungi copia</h3>
+          <img src="https://cdn-icons-png.flaticon.com/512/7170/7170178.png" alt="">
+          <p>Aggiunge una copia di un libro di una casa editrice.</p>
+        </article>
+      </a>
 
-    <article class="card">
-      <h3>Aggiungi autore</h3>
-      <img src="https://cdn-icons-png.flaticon.com/512/7170/7170178.png" alt="Immagine bottone +">
-      <p>Registra un nuovo autore nel database.</p>
-    </article>
-    <article class="card">
-      <h3>Visualizza copie</h3>
-      <img src="https://www.iconpacks.net/icons/2/free-search-icon-2907-thumb.png" alt="">
-      <p>Mostra tutte le copie registrate nel database.</p>
-    </article>
+      <a [routerLink]="['/generi/addGenere']">
+        <article class="card">
+          <h3>Aggiungi genere</h3>
+          <img src="https://cdn-icons-png.flaticon.com/512/7170/7170178.png" alt="">
+          <p>Registra un nuovo genere letterario.</p>
+        </article>
+      </a>
+
+      <article class="card">
+        <h3>Aggiungi casa editrice</h3>
+        <img src="https://cdn-icons-png.flaticon.com/512/7170/7170178.png" alt="">
+        <p>Registra una nuova casa editrice.</p>
+      </article>
+
+      <a [routerLink]="['/autori/addAutore']">
+        <article class="card">
+          <h3>Aggiungi autore</h3>
+          <img src="https://cdn-icons-png.flaticon.com/512/7170/7170178.png" alt="">
+          <p>Registra un nuovo autore nel database.</p>
+        </article>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- SEZIONE VISUALIZZAZIONE E RICERCA -->
+<section class="azioni-rapide">
+  <div class="sottosezione">
+    <h3>Visualizzazione / Ricerca</h3>
+
+    <div class="azioni-grid">
+
+      <a [routerLink]="['/libri/mostracatalogo']">
+        <article class="card">
+          <h3>Visualizza catalogo</h3>
+          <img src="https://www.iconpacks.net/icons/2/free-search-icon-2907-thumb.png" alt="">
+          <p>Mostra tutti i libri presenti nel database.</p>
+        </article>
+      </a>
+
+      <a [routerLink]="['/autori/mostraautori']">
+        <article class="card">
+          <h3>Visualizza autori</h3>
+          <img src="https://www.iconpacks.net/icons/2/free-search-icon-2907-thumb.png" alt="">
+          <p>Permette di cercare un libro all'interno del catalogo.</p>
+        </article>
+      </a>
+
+      <a [routerLink]="['/copie/mostracopie']">
+      <article class="card">
+        <h3>Visualizza copie</h3>
+        <img src="https://www.iconpacks.net/icons/2/free-search-icon-2907-thumb.png" alt="">
+        <p>Mostra tutte le copie registrate nel database.</p>
+        </article>
+      </a>
+      <a [routerLink]="['/generi/mostrageneri']">
+      <article class="card">
+        <h3>Visualizza generi</h3>
+        <img src="https://www.iconpacks.net/icons/2/free-search-icon-2907-thumb.png" alt="">
+        <p>Mostra tutti i generi disponibili.</p>
+        </article>
+      </a>
+      <a [routerLink]="['/case/mostracase']">
+      <article class="card">
+        <h3>Visualizza case editrici</h3>
+        <img src="https://www.iconpacks.net/icons/2/free-search-icon-2907-thumb.png" alt="">
+        <p>Mostra tutte le case editrici registrate nel database.</p>
+        </article>
+      </a>
+
+    </div>
   </div>
 </section>

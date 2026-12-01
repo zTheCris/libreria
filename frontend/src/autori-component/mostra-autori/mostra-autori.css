@@ -5,6 +5,36 @@
   width: 100%;
   overflow-x: auto;
 }
+/* Barra di ricerca */
+.ricerca {
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: 24px;
+}
+
+.ricerca input {
+  width: 100%;
+  max-width: 420px;
+  padding: 14px 18px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 16px;
+  outline: none;
+  background-color: white;
+  color: #263445;
+  box-sizing: border-box;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.ricerca input:focus {
+  border-color: #3978d4;
+  box-shadow: 0 0 0 3px rgba(57, 120, 212, 0.12);
+}
+
+.ricerca input::placeholder {
+  color: #94a3b8;
+}
+
 
 table {
   width: 100%;
@@ -31,13 +61,13 @@ th {
 
 /* Celle */
 td {
-  padding: 14px 16px;
-  border-bottom: 1px solid #e2e8f0;
-  color: #334155;
-  font-size: 14px;
-  vertical-align: top;
+  padding: 16px 17px;
+  border-bottom: 1px solid #dbe2ea;
+  color: #1e293b;
+  font-size: 18px;
+  font-weight: 500;
+  vertical-align: middle;
 }
-
 /* Righe */
 tbody tr:hover {
   background: #eff6ff;
@@ -69,13 +99,12 @@ button {
   padding: 9px 16px;
   border: none;
   border-radius: 7px;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
   cursor: pointer;
   transition: background-color 0.2s ease, transform 0.2s ease;
   white-space: nowrap;
 }
-
 /* Pulsante modifica */
 .btn-modifica {
   background-color: #2563eb;

@@ -34,9 +34,9 @@ export class ModificaAutore implements OnInit {
       nazionalita: this.formAutori.value?.nazionalita ?? '',
     };
     // Lo mando al service
-    this.autoriService.modificaAutore(autore).subscribe({
+    this.autoriService.modificaAutore(autore,this.idAutore).subscribe({
       next: () => {
-        Swal.fire({ title: 'Autore aggiunto correttamente!', icon: 'success' });
+        Swal.fire({ title: 'Autore modificato correttamente!', icon: 'success' });
       },
       error: (err: HttpErrorResponse) => {
         // Nel JSON di risposta, fatto con Spring,

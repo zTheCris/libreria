@@ -33,12 +33,19 @@ export class MostraAutori implements OnInit {
   }
   modifica(id: number) {
     // Lo rimando sul component ModificaLibro
-    this.router.navigate(['/autori/modifica/' + id]);
+    this.router.navigate(['/autori/modificaautore/' + id]);
   }
  elimina(id: number) {
-    Swal.fire({
-      title: 'Sei sicuro?',
-      text: 'Non potrai recuperare questo autore dopo averlo eliminato!',
+  this.autoriService.getNumLibriOfAutore(id).subscribe({
+    next: (res:number) => {
+      var messaggio: string;
+      if(res>0)
+        messaggio = "ATTENZIONE: STAI CERCANDO DI CANCELLARE UN AUTORE ASSOCIATO A " + res + " LIBRI."
+      else
+        messaggio = "Sei sicuro? L'autore non è associato a nessun libro."
+      Swal.fire({
+      title: messaggio,
+      text: 'Cancellando questo autore, lo rimuoverai dai libri associati.',
       icon: 'warning',
       showCancelButton: true,
       confirmButtonColor: '#d33',
@@ -70,6 +77,9 @@ export class MostraAutori implements OnInit {
         // Ora devo aggiornare la lista dei libri.
       }
     });
+    }
+  })
+
   }
 
   ngOnInit() {

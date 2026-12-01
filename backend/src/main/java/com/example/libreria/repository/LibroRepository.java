@@ -39,4 +39,6 @@ public interface LibroRepository extends JpaRepository<Libro, Integer> {
     List<Libro> findAllByPrezzoGreaterThanEqual(Integer prezzo);
 
     List<Libro> findAllByGenere(Genere genere);
+
+    Long countByAutori(Set<Autore> autori);
 }

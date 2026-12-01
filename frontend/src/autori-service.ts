@@ -9,6 +9,9 @@ import { AutoreRequest } from './autore-request';
   providedIn: 'root',
 })
 export class AutoriService {
+  getNumLibriOfAutore(id: number): Observable<number> {
+    return this.http.get<number>("http://localhost:8080/autori/getnumlibriofautore/"+id)
+  }
   http = inject(HttpClient);
   listaAutori = signal<Autore[] | null>(null);
 
@@ -19,8 +22,8 @@ export class AutoriService {
   eliminaAutore(id: number): Observable<StringResponse> {
     return this.http.delete<StringResponse>("http://localhost:8080/autori/"+id)
   }
-  modificaAutore(autore: AutoreRequest): Observable<Autore>{
-    return this.http.put<Autore>("http://localhost:8080/autori",autore)
+  modificaAutore(autore: AutoreRequest,idAutore:number): Observable<Autore>{
+    return this.http.put<Autore>("http://localhost:8080/autori/"+idAutore,autore)
   }
 
   getAutori(): Observable<Autore[]> {

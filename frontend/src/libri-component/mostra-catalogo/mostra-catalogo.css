@@ -70,7 +70,7 @@ td {
   padding: 16px 17px;
   border-bottom: 1px solid #dbe2ea;
   color: #1e293b;
-  font-size: 15px;
+  font-size: 18px;
   font-weight: 500;
   vertical-align: middle;
 }
@@ -99,7 +99,7 @@ tbody tr:last-child td {
 .autore {
   display: block;
   color: #334155;
-  font-size: 14px;
+  font-size: 18px;
   font-weight: 500;
 }
 
@@ -108,7 +108,7 @@ button {
   padding: 9px 16px;
   border: none;
   border-radius: 7px;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
   cursor: pointer;
   transition: background-color 0.2s ease, transform 0.2s ease;
