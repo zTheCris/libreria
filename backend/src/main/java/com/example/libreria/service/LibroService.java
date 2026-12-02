@@ -1,19 +1,15 @@
 package com.example.libreria.service;
 
+import com.example.libreria.dto.CopiaDTO;
 import com.example.libreria.dto.LibroDTO;
+import com.example.libreria.dto.request.LibroCopiaRequest;
 import com.example.libreria.dto.request.LibroRequest;
-import com.example.libreria.exception.AutoreNotFoundException;
-import com.example.libreria.exception.LibroAlreadyExistsException;
-import com.example.libreria.exception.LibroNotFoundException;
-import com.example.libreria.model.Autore;
-import com.example.libreria.model.Genere;
-import com.example.libreria.model.Libro;
-import com.example.libreria.repository.AutoreRepository;
-import com.example.libreria.repository.CopiaRepository;
-import com.example.libreria.repository.GenereRepository;
-import com.example.libreria.repository.LibroRepository;
+import com.example.libreria.exception.*;
+import com.example.libreria.model.*;
+import com.example.libreria.repository.*;
 
 import com.example.libreria.utility.Mapper;
+import jakarta.validation.Valid;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -29,14 +25,16 @@ public class LibroService {
     private final AutoreRepository autoreRepository;
     private final Mapper mapper;
     private final CopiaRepository copiaRepository;
+    private final CasaEditriceRepository casaEditriceRepository;
 
 
-    public LibroService(LibroRepository libroRepository, GenereRepository genereRepository, AutoreRepository autoreRepository, Mapper mapper, CopiaRepository copiaRepository) {
+    public LibroService(LibroRepository libroRepository, GenereRepository genereRepository, AutoreRepository autoreRepository, Mapper mapper, CopiaRepository copiaRepository, CasaEditriceRepository casaEditriceRepository) {
         this.libroRepository = libroRepository;
         this.genereRepository = genereRepository;
         this.autoreRepository = autoreRepository;
         this.mapper = mapper;
         this.copiaRepository = copiaRepository;
+        this.casaEditriceRepository = casaEditriceRepository;
     }
 
     /*
@@ -182,7 +180,7 @@ public class LibroService {
      * @throws LibroAlreadyExistsException se il libro già esiste nel database.
      * @throws AutoreNotFoundException     se gli autori nel database dati dalla lista {@code autoriIDs} non sono stati trovati.
      */
-    @Transactional
+    @Transactional(rollbackFor = Exception.class)
     public LibroDTO addLibro(LibroRequest libroRequest) {
         // Prima di tutto, poichè nel database ISBN non è auto increment, devo vedere se quel libro esiste.
         if (libroRepository.findById(libroRequest.getIsbn()).isPresent())
@@ -212,8 +210,31 @@ public class LibroService {
 
     }
 
+    /**
+     * Il metodo aggiunge un {@code Libro} nel Database e la sua copia associata. Il metodo permette al frontend di fare una sola chiamata HTTP
+     * cosi da rendere l'operazione atomica in caso fallisca. ATTENZIONE: La tabella SQL {@code Copie} ha il vincolo di integrità UNIQUE che impedisce di associare
+     * 2 Copie allo stesso Libro e alla stessa casa editrice.
+     * @param libroCopiaRequest
+     * @return la nuova {@code Copia} associata al {@code Libro}, convertita in DTO.
+     */
+    @Transactional(rollbackFor = Exception.class)
+    public CopiaDTO addLibroConCopia(@Valid LibroCopiaRequest libroCopiaRequest) {
+        // Provo a salvare il libro nel Database usando la addLibro
+        LibroDTO libroDTO = addLibro(libroCopiaRequest.getLibro());
+        // Se lha salvato, dovrei riuscire a ricavarlo dal DB con la findById
+        Libro libro = libroRepository.findById(libroDTO.getIsbn())
+                .orElseThrow(() -> new LibroNotFoundException("Il libro non è stato aggiunto correttamente."));
+        // Se tutto va bene, mi creo la copia. Prima però, verifico che la casa editrice passata dal client esista.
+        CasaEditrice casaEditrice = casaEditriceRepository.findById(libroCopiaRequest.getCasaEditrice().getId_casaeditrice())
+                .orElseThrow(() -> new CasaEditriceNotFound("Casa editrice non trovata."));
 
-
+        // Devo controllare che la Copia associata al Libro e alla casa editrice non sia presnete.
+        if(copiaRepository.existsByLibroAndCasaEditrice(libro,casaEditrice))
+            throw new CopiaAlreadyExistsException("La copia del libro "+libro.getTitolo() + ", associata alla casa editrice "+casaEditrice.getNome() + " esiste già.");
+        // Ora che ho tutto, creo la copia e la rispedisco al client.
+        Copia copia = new Copia(libroCopiaRequest.getNumeroCopie(), libro, casaEditrice);
+        return mapper.convertCopiaToCopieDTO(copiaRepository.save(copia));
+    }
 
     /*
     ========================================
@@ -230,7 +251,7 @@ public class LibroService {
      * @throws LibroNotFoundException  se il {@code Libro} non è stato trovato nel Database.
      * @throws AutoreNotFoundException se uno o più autori non sono stati trovati nel Database.
      */
-    @Transactional
+    @Transactional(rollbackFor = Exception.class)
     public LibroDTO modificaLibro(LibroRequest libroRequest) {
         // Vedo se trovo il libro.
         Libro libro = libroRepository.findById(libroRequest.getIsbn()).orElseThrow(() -> new LibroNotFoundException("Libro non trovato."));
@@ -271,7 +292,7 @@ public class LibroService {
      * @param isbn l'ISBN del Libro da eliminare
      */
     // Poichè è un operazione che comprende piu' entità, è meglio usare la transazione.
-    @Transactional
+    @Transactional(rollbackFor = Exception.class)
     public void deleteLibro(Long isbn) {
         /*
         Dato che il libro spunta piu' volte all'interno di altre tabelle,
@@ -327,4 +348,5 @@ public class LibroService {
             throw new IllegalArgumentException("Gli ID devono essere separati da una virgola.");
         }
     }
+
 }

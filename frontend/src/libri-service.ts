@@ -4,11 +4,16 @@ import { Libro } from './libro';
 import { HttpClient } from '@angular/common/http';
 import { LibroRequest } from './libro-request';
 import { StringResponse } from './string-response';
+import { LibroCopiaRequest } from './libro-copia-request';
+import { Copia } from './copia';
 
 @Injectable({
   providedIn: 'root',
 })
 export class LibriService {
+  addLibroAndCopia(copiaLibro: LibroCopiaRequest): Observable<Copia> {
+    return this.http.post<Copia>("http://localhost:8080/libri/concopia",copiaLibro)
+  }
 
 
 

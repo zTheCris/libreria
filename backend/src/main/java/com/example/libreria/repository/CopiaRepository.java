@@ -25,4 +25,6 @@ public interface CopiaRepository extends JpaRepository<Copia, Integer> {
     List<Copia> findAllByLibro(Libro libro);
     
     List<Copia> findAllByLibroIn(List<Libro> libriConTitolo);
+
+    boolean existsByLibroAndCasaEditrice(Libro libro, CasaEditrice casaEditrice);
 }

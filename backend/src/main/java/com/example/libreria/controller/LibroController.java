@@ -1,7 +1,10 @@
 package com.example.libreria.controller;
 
+import com.example.libreria.dto.CopiaDTO;
 import com.example.libreria.dto.LibroDTO;
 import com.example.libreria.dto.StringDTO;
+import com.example.libreria.dto.request.CopiaRequest;
+import com.example.libreria.dto.request.LibroCopiaRequest;
 import com.example.libreria.dto.request.LibroRequest;
 import com.example.libreria.exception.AutoreNotFoundException;
 import com.example.libreria.exception.GenereNotFoundException;
@@ -110,6 +113,11 @@ public class LibroController {
     public ResponseEntity<LibroDTO> addLibro(@Valid @RequestBody LibroRequest libroRequest) {
         return ResponseEntity.ok(libroService.addLibro(libroRequest));
     }
+    @PostMapping("/concopia")
+    public ResponseEntity<CopiaDTO> addLibroAndCopia(@Valid @RequestBody LibroCopiaRequest libroCopiaRequest){
+        return ResponseEntity.ok(libroService.addLibroConCopia(libroCopiaRequest));
+    }
+
 
     // PUT
     // modify by isbn

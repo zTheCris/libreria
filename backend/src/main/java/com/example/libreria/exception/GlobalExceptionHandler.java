@@ -116,5 +116,9 @@ public class GlobalExceptionHandler {
     public ResponseEntity<Map<String,Object>> casaEditriceAlreadyExists(CasaEditriceAlreadyExists e){
         return buildResponse(HttpStatus.CONFLICT, e.getMessage());
     }
+    @ExceptionHandler(CopiaAlreadyExistsException.class)
+    public ResponseEntity<Map<String,Object>> copiaAlreadyExists(CopiaAlreadyExistsException e){
+        return buildResponse(HttpStatus.CONFLICT, e.getMessage());
+    }
 
 }
